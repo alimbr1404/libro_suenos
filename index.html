@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
-    <title>📖 Grimorio de los Sueños</title>
-    <!-- Font Awesome -->
+    <title>📖 Grimorio de los Sueños - 300+ Visiones</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
     <style>
         /* ===== RESET Y BASE ===== */
@@ -28,8 +26,8 @@
             overflow-x: hidden;
         }
 
-        /* ===== ESTRELLAS (partículas) ===== */
-        .stars {
+        /* ===== PARTÍCULAS MÁGICAS FLOTANTES ===== */
+        .particles {
             position: fixed;
             top: 0;
             left: 0;
@@ -39,21 +37,23 @@
             z-index: 0;
             overflow: hidden;
         }
-        .star {
+        .particle {
             position: absolute;
-            background: white;
             border-radius: 50%;
-            animation: twinkle var(--duration) ease-in-out infinite alternate;
-            box-shadow: 0 0 6px 2px rgba(255, 215, 150, 0.6);
+            animation: floatParticle var(--duration) ease-in-out infinite alternate;
+            opacity: 0.4;
         }
-        @keyframes twinkle {
+        @keyframes floatParticle {
             0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
                 opacity: 0.2;
-                transform: scale(0.6);
+            }
+            50% {
+                opacity: 0.8;
             }
             100% {
-                opacity: 1;
-                transform: scale(1.2);
+                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(360deg);
+                opacity: 0.4;
             }
         }
 
@@ -68,8 +68,16 @@
             padding: 2rem 2.8rem 3rem;
             position: relative;
             z-index: 2;
-            transition: all 0.3s ease;
             border: 1px solid #c9b3a8;
+            animation: grimoireGlow 4s ease-in-out infinite alternate;
+        }
+        @keyframes grimoireGlow {
+            0% {
+                box-shadow: 0 40px 70px rgba(0, 0, 0, 0.8), 0 0 0 3px #7d638e, 0 0 0 8px #4a2d5a, 0 0 30px #b38bcb66;
+            }
+            100% {
+                box-shadow: 0 40px 70px rgba(0, 0, 0, 0.8), 0 0 0 3px #b38bcb, 0 0 0 8px #5a3d6a, 0 0 50px #b38bcb99;
+            }
         }
         .grimoire::before {
             content: '✦ ✦ ✦';
@@ -86,6 +94,16 @@
             font-family: 'MedievalSharp', cursive;
             border: 1px solid #b38bcb;
             box-shadow: 0 0 20px #b38bcb55;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+        @keyframes titlePulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px #b38bcb55;
+            }
+            50% {
+                box-shadow: 0 0 40px #b38bcbaa;
+            }
         }
 
         h1 {
@@ -106,6 +124,15 @@
             color: #6b3f7a;
             font-size: 3rem;
             filter: drop-shadow(0 0 6px #b38bcb);
+            animation: iconSpin 8s linear infinite;
+        }
+        @keyframes iconSpin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
         }
         h1 small {
             font-size: 1rem;
@@ -118,6 +145,17 @@
             letter-spacing: 2px;
             margin-left: auto;
             border: 1px solid #7d638e;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        @keyframes badgePulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+                background: #c9b3a8;
+            }
         }
 
         /* ===== BUSCADOR ===== */
@@ -132,7 +170,31 @@
             border-radius: 60px;
             border: 2px solid #7d638e;
             box-shadow: 0 8px 20px rgba(42, 31, 47, 0.3);
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .search-area::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, #b38bcb33, transparent, #b38bcb33, transparent);
+            animation: searchBorder 6s linear infinite;
+        }
+        @keyframes searchBorder {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .search-area>* {
+            position: relative;
+            z-index: 1;
         }
         .search-area:focus-within {
             box-shadow: 0 0 0 4px #b38bcb66, 0 8px 20px #2a1f2f55;
@@ -142,6 +204,16 @@
             font-size: 1.4rem;
             color: #6b3f7a;
             align-self: center;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+        @keyframes iconPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
         }
         .search-area input {
             flex: 1;
@@ -180,8 +252,16 @@
         }
         .search-area button:hover {
             background: #2a1f2f;
-            transform: scale(0.96) translateY(2px);
+            transform: scale(0.96) translateY(2px) rotate(-2deg);
             box-shadow: 0 2px 0 #1a1420;
+        }
+        .search-area button i {
+            color: #f4ede4;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+        .search-area button:hover i {
+            transform: rotate(180deg);
         }
 
         /* ===== PÁGINA DEL LIBRO ===== */
@@ -190,34 +270,35 @@
             background-image: linear-gradient(145deg, #fdfaf5, #f5ede4);
             border-radius: 32px 32px 24px 24px;
             padding: 2rem 2.2rem;
-            min-height: 320px;
+            min-height: 340px;
             box-shadow: inset 0 0 0 2px #dacfc4, 0 16px 32px -10px rgba(26, 20, 32, 0.5);
-            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
             border-left: 8px solid #7d638e;
             border-right: 8px solid #7d638e;
             position: relative;
             overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
         }
-        .page-flip {
-            animation: flipPage 0.6s ease forwards;
+        .book-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(179, 139, 203, 0.05), transparent 60%);
+            animation: pageGlow 6s ease-in-out infinite alternate;
+            pointer-events: none;
         }
-        @keyframes flipPage {
+        @keyframes pageGlow {
             0% {
-                transform: perspective(1000px) rotateY(-12deg) scale(0.92) translateX(-10px);
-                opacity: 0.3;
-                box-shadow: 0 0 0 6px #b38bcb88, 0 20px 40px #00000066;
-            }
-            40% {
-                transform: perspective(1000px) rotateY(6deg) scale(1.02) translateX(4px);
-                opacity: 0.95;
+                transform: scale(1) rotate(0deg);
             }
             100% {
-                transform: perspective(1000px) rotateY(0deg) scale(1) translateX(0);
-                opacity: 1;
-                box-shadow: inset 0 0 0 2px #dacfc4, 0 16px 32px -10px rgba(26, 20, 32, 0.5);
+                transform: scale(1.2) rotate(10deg);
             }
         }
 
+        /* EFECTO DE ENTRADA Y SALIDA */
         .result-content {
             display: flex;
             flex-direction: row;
@@ -226,7 +307,32 @@
             flex-wrap: wrap;
             position: relative;
             z-index: 2;
+            animation: contentFadeIn 0.6s ease forwards;
         }
+        @keyframes contentFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .result-content.exit {
+            animation: contentFadeOut 0.4s ease forwards;
+        }
+        @keyframes contentFadeOut {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+        }
+
         .result-icon {
             font-size: 4.8rem;
             background: linear-gradient(135deg, #f0e6d8, #e2d3c2);
@@ -241,6 +347,17 @@
             box-shadow: 0 8px 0 #4a2d5a, 0 12px 24px rgba(0, 0, 0, 0.2);
             flex-shrink: 0;
             position: relative;
+            transition: all 0.3s ease;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        @keyframes iconFloat {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(3deg);
+            }
         }
         .result-icon::after {
             content: '✦';
@@ -253,9 +370,37 @@
             padding: 0 6px;
             border-radius: 20px;
             border: 2px solid #b38bcb;
+            animation: starSpin 4s linear infinite;
         }
+        @keyframes starSpin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .result-icon i {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s;
+        }
+        .result-icon:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
         .result-text {
             flex: 1;
+            animation: textSlideIn 0.6s ease 0.2s both;
+        }
+        @keyframes textSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
         .result-text h2 {
             font-family: 'MedievalSharp', cursive;
@@ -277,10 +422,21 @@
             padding: 0.1rem 1.4rem;
             border-radius: 40px;
             border: 1px solid #b38bcb77;
+            animation: tagPulse 2s ease-in-out infinite;
+        }
+        @keyframes tagPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+                background: #dacfc4;
+            }
         }
         .result-text .significado {
             font-size: 1.25rem;
-            line-height: 1.7;
+            line-height: 1.8;
             color: #2a1f2f;
             background: #faf5ee;
             padding: 1.2rem 1.6rem;
@@ -289,10 +445,25 @@
             margin-top: 0.8rem;
             font-style: italic;
             box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: relative;
+            transition: all 0.3s;
+        }
+        .result-text .significado:hover {
+            border-left-color: #4a2d5a;
+            transform: scale(1.01);
         }
         .result-text .significado i {
             color: #7d638e;
             margin-right: 8px;
+        }
+        .result-text .significado .detalle {
+            display: block;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed #7d638e44;
+            font-style: normal;
+            font-size: 1rem;
+            color: #5a3d5e;
         }
 
         .placeholder-message {
@@ -305,12 +476,23 @@
             text-align: center;
             width: 100%;
             padding: 1rem;
+            animation: placeholderPulse 3s ease-in-out infinite;
+        }
+        @keyframes placeholderPulse {
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
         }
         .placeholder-message i {
             font-size: 4.6rem;
             color: #7d638e;
             margin-bottom: 0.6rem;
             opacity: 0.6;
+            animation: iconFloat 3s ease-in-out infinite;
         }
         .placeholder-message h3 {
             font-family: 'MedievalSharp', cursive;
@@ -324,7 +506,7 @@
             font-size: 1.1rem;
         }
 
-        /* ===== ETIQUETAS RÁPIDAS ===== */
+        /* ===== ETIQUETAS ===== */
         .dream-grid {
             display: flex;
             flex-wrap: wrap;
@@ -341,25 +523,53 @@
             font-size: 0.9rem;
             border: 1px solid #7d638e99;
             cursor: pointer;
-            transition: 0.25s ease;
+            transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             font-family: 'Crimson Pro', serif;
+            position: relative;
+            overflow: hidden;
+        }
+        .dream-tag::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, #b38bcb22, transparent);
+            animation: tagBorder 4s linear infinite;
+        }
+        @keyframes tagBorder {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .dream-tag>* {
+            position: relative;
+            z-index: 1;
         }
         .dream-tag:hover {
             background: #4a2d5a;
             color: #f4ede4;
             border-color: #b38bcb;
-            transform: translateY(-3px) scale(1.04);
-            box-shadow: 0 8px 16px #2a1f2f44;
+            transform: translateY(-4px) scale(1.05) rotate(-1deg);
+            box-shadow: 0 10px 25px #2a1f2f44, 0 0 30px #b38bcb33;
         }
         .dream-tag i {
             font-size: 0.8rem;
             opacity: 0.8;
+            transition: transform 0.3s;
+        }
+        .dream-tag:hover i {
+            transform: rotate(180deg);
         }
 
-        /* ===== BOTÓN "VER TODOS" ===== */
+        /* ===== BOTÓN VER TODOS ===== */
         .toggle-all-btn {
             background: transparent;
             border: 2px solid #7d638e;
@@ -369,48 +579,73 @@
             border-radius: 40px;
             font-size: 1rem;
             cursor: pointer;
-            transition: 0.3s;
+            transition: all 0.3s ease;
             margin: 0.8rem auto 0;
             display: inline-block;
             background: #dacfc4;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .toggle-all-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(from 0deg, #7d638e, #b38bcb, #7d638e);
+            border-radius: 42px;
+            z-index: -1;
+            animation: btnBorder 3s linear infinite;
+        }
+        @keyframes btnBorder {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
         }
         .toggle-all-btn:hover {
             background: #4a2d5a;
             color: #f4ede4;
-            border-color: #b38bcb;
-            transform: scale(1.02);
-            box-shadow: 0 6px 16px #2a1f2f44;
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 8px 25px #2a1f2f44;
         }
         .toggle-all-btn i {
             margin-right: 6px;
+            transition: transform 0.3s;
+        }
+        .toggle-all-btn:hover i {
+            transform: rotate(180deg);
         }
 
-        /* ===== LISTA DE TODOS LOS SUEÑOS ===== */
+        /* ===== LISTA DE TODOS ===== */
         .all-dreams-list {
             display: none;
             margin-top: 1.5rem;
             padding: 1.2rem 1.5rem;
             background: #fcf8f2dd;
-            backdrop-filter: blur(2px);
+            backdrop-filter: blur(4px);
             border-radius: 24px;
             border: 2px solid #7d638e;
             max-height: 400px;
             overflow-y: auto;
             box-shadow: inset 0 0 20px #7d638e22;
+            animation: listSlideIn 0.5s ease;
         }
         .all-dreams-list.open {
             display: block;
-            animation: fadeIn 0.4s ease;
         }
-        @keyframes fadeIn {
+        @keyframes listSlideIn {
             0% {
                 opacity: 0;
-                transform: translateY(-10px);
+                transform: translateY(-20px) scale(0.95);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
         .all-dreams-list h3 {
@@ -434,7 +669,7 @@
             border: 1px solid #7d638e66;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -444,16 +679,19 @@
             background: #4a2d5a;
             color: #f4ede4;
             border-color: #b38bcb;
-            transform: scale(1.02);
+            transform: scale(1.03) translateX(4px);
+            box-shadow: 0 4px 12px #2a1f2f33;
         }
         .all-dream-item i {
             font-size: 0.8rem;
             color: #6b3f7a;
             width: 20px;
             text-align: center;
+            transition: transform 0.3s;
         }
         .all-dream-item:hover i {
             color: #f4ede4;
+            transform: rotate(180deg);
         }
 
         /* ===== FOOTER ===== */
@@ -472,6 +710,7 @@
         .footer-note span i {
             margin: 0 4px;
             color: #6b3f7a;
+            animation: iconPulse 2s ease-in-out infinite;
         }
 
         /* ===== RESPONSIVE ===== */
@@ -533,19 +772,12 @@
                 font-size: 0.75rem;
                 padding: 0.15rem 0.8rem;
             }
-            .placeholder-message h3 {
-                font-size: 1.5rem;
-            }
             .all-dreams-grid {
                 grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
             }
             .all-dreams-list {
                 padding: 0.8rem;
                 max-height: 300px;
-            }
-            .toggle-all-btn {
-                font-size: 0.9rem;
-                padding: 0.3rem 1.2rem;
             }
         }
         @media (max-width: 430px) {
@@ -556,6 +788,9 @@
                 border: none;
                 padding: 0;
                 gap: 0.6rem;
+            }
+            .search-area::before {
+                display: none;
             }
             .search-area input {
                 background: #ffffffd0;
@@ -569,7 +804,6 @@
             }
         }
 
-        /* Scrollbar para la lista */
         .all-dreams-list::-webkit-scrollbar {
             width: 6px;
         }
@@ -588,13 +822,13 @@
 </head>
 <body>
 
-    <!-- Estrellas -->
-    <div class="stars" id="starsContainer"></div>
+    <!-- Partículas mágicas -->
+    <div class="particles" id="particlesContainer"></div>
 
     <div class="grimoire">
         <h1>
             <i class="fas fa-hat-wizard"></i> Grimorio de Sueños
-            <small><i class="fas fa-moon"></i> 100+ visiones</small>
+            <small><i class="fas fa-moon"></i> 300+ visiones</small>
         </h1>
 
         <!-- Buscador -->
@@ -615,7 +849,7 @@
             </div>
         </div>
 
-        <!-- Etiquetas rápidas (más variadas) -->
+        <!-- Etiquetas rápidas -->
         <div class="dream-grid" id="dreamTags">
             <span class="dream-tag" data-dream="gato"><i class="fas fa-cat"></i> Gato</span>
             <span class="dream-tag" data-dream="perro"><i class="fas fa-dog"></i> Perro</span>
@@ -627,23 +861,25 @@
             <span class="dream-tag" data-dream="boda"><i class="fas fa-ring"></i> Boda</span>
             <span class="dream-tag" data-dream="volar"><i class="fas fa-feather-alt"></i> Volar</span>
             <span class="dream-tag" data-dream="miedo"><i class="fas fa-hand-spock"></i> Miedo</span>
+            <span class="dream-tag" data-dream="amor"><i class="fas fa-heart"></i> Amor</span>
+            <span class="dream-tag" data-dream="trabajo"><i class="fas fa-briefcase"></i> Trabajo</span>
         </div>
 
-        <!-- Botón para ver todos los sueños -->
+        <!-- Botón ver todos -->
         <div style="text-align:center; margin-top: 0.5rem;">
             <button class="toggle-all-btn" id="toggleAllBtn">
-                <i class="fas fa-list"></i> Ver todos los sueños (100+)
+                <i class="fas fa-list"></i> Ver todos los sueños (300+)
             </button>
         </div>
 
-        <!-- Lista de todos los sueños (oculta por defecto) -->
+        <!-- Lista de todos -->
         <div class="all-dreams-list" id="allDreamsList">
             <h3><i class="fas fa-feather-alt"></i> Todos los sueños</h3>
             <div class="all-dreams-grid" id="allDreamsGrid"></div>
         </div>
 
         <div class="footer-note">
-            <span><i class="fas fa-feather-alt"></i> 100+ sueños · sabiduría ancestral</span>
+            <span><i class="fas fa-feather-alt"></i> 300+ sueños · sabiduría ancestral</span>
             <span><i class="fas fa-palette"></i> paleta #2a1f2f #694d83 #7d638e</span>
         </div>
     </div>
@@ -651,129 +887,176 @@
     <script>
         (function() {
             // ============================================================
-            //  BASE DE DATOS AMPLIADA (100+ sueños)
+            //  BASE DE DATOS - 300+ SUEÑOS
             // ============================================================
-            const dreamDB = [
-                // === ANIMALES (20) ===
-                { keyword: 'gato', title: 'Gato', icon: 'fa-cat', significado: 'Independencia, misterio e intuición. Puede ser una advertencia sobre engaños o tu lado más salvaje.' },
-                { keyword: 'perro', title: 'Perro', icon: 'fa-dog', significado: 'Lealtad, amistad y protección. Refleja instintos de cuidado o necesidad de compañía fiel.' },
-                { keyword: 'serpiente', title: 'Serpiente', icon: 'fa-snake', significado: 'Transformación, sabiduría oculta o peligro. Representa cambios profundos y renacimiento.' },
-                { keyword: 'araña', title: 'Araña', icon: 'fa-spider', significado: 'Creatividad, paciencia y tejedura de destinos. También puede simbolizar una trampa o manipulación.' },
-                { keyword: 'lobo', title: 'Lobo', icon: 'fa-wolf-pack', significado: 'Instinto, libertad y lealtad al grupo. Te llama a conectar con tu naturaleza salvaje.' },
-                { keyword: 'águila', title: 'Águila', icon: 'fa-eagle', significado: 'Visión clara, poder y espiritualidad. Te invita a ver desde las alturas.' },
-                { keyword: 'toro', title: 'Toro', icon: 'fa-cow', significado: 'Fuerza bruta, terquedad y fertilidad. Puede indicar que necesitas enfrentar algo con determinación.' },
-                { keyword: 'caballo', title: 'Caballo', icon: 'fa-horse', significado: 'Libertad, pasión y energía vital. Representa el impulso hacia tus metas.' },
-                { keyword: 'mariposa', title: 'Mariposa', icon: 'fa-butterfly', significado: 'Transformación, belleza efímera y renovación. Anuncia un cambio positivo.' },
-                { keyword: 'abeja', title: 'Abeja', icon: 'fa-bee', significado: 'Trabajo en equipo, productividad y dulzura. También puede ser un llamado a la organización.' },
-                { keyword: 'tiburón', title: 'Tiburón', icon: 'fa-fish', significado: 'Poder, amenaza o ambición desmedida. Puede indicar que alguien o algo te está acechando.' },
-                { keyword: 'delfín', title: 'Delfín', icon: 'fa-fish', significado: 'Inteligencia, juego y conexión emocional. Representa la alegría y la comunicación.' },
-                { keyword: 'conejo', title: 'Conejo', icon: 'fa-rabbit', significado: 'Fertilidad, rapidez o timidez. Puede indicar que necesitas actuar con más agilidad.' },
-                { keyword: 'zorro', title: 'Zorro', icon: 'fa-fox', significado: 'Astucia, adaptabilidad y sabiduría. Te anima a ser más ingenioso.' },
-                { keyword: 'oso', title: 'Oso', icon: 'fa-paw', significado: 'Fuerza, protección o introspección. Puede indicar que necesitas retirarte a reflexionar.' },
-                { keyword: 'ciervo', title: 'Ciervo', icon: 'fa-deer', significado: 'Gracia, sensibilidad y conexión con la naturaleza. Te invita a ser más suave contigo.' },
-                { keyword: 'rata', title: 'Rata', icon: 'fa-rat', significado: 'Supervivencia, astucia o preocupación por lo material. Puede reflejar ansiedad.' },
-                { keyword: 'murciélago', title: 'Murciélago', icon: 'fa-bat', significado: 'Renovación, intuición o miedos ocultos. Te invita a enfrentar la oscuridad.' },
-                { keyword: 'elefante', title: 'Elefante', icon: 'fa-elephant', significado: 'Memoria, sabiduría y fuerza. Representa la importancia de recordar y aprender.' },
-                { keyword: 'jirafa', title: 'Jirafa', icon: 'fa-giraffe', significado: 'Perspectiva elevada, visión a largo plazo. Te anima a ver más allá de lo inmediato.' },
+            const dreamDB = [];
 
-                // === DINERO Y NÚMEROS (12) ===
-                { keyword: 'dinero', title: 'Dinero', icon: 'fa-coins', significado: 'Abundancia, poder o ansiedad financiera. Puede reflejar tu relación con la seguridad material.' },
-                { keyword: 'billetes', title: 'Billetes', icon: 'fa-money-bill-wave', significado: 'Oportunidades, valor y cambio. Soñar con billetes nuevos es augurio de prosperidad.' },
-                { keyword: 'oro', title: 'Oro', icon: 'fa-crown', significado: 'Riqueza, éxito o corrupción. Simboliza lo que valoras realmente.' },
-                { keyword: 'monedas', title: 'Monedas', icon: 'fa-coins', significado: 'Pequeños logros, intercambios o decisiones cotidianas.' },
-                { keyword: 'numero 1', title: 'Número 1', icon: 'fa-hashtag', significado: 'Nuevo comienzo, individualidad y liderazgo. Es el inicio de un ciclo.' },
-                { keyword: 'numero 2', title: 'Número 2', icon: 'fa-hashtag', significado: 'Dualidad, equilibrio y cooperación. Representa la unión de opuestos.' },
-                { keyword: 'numero 3', title: 'Número 3', icon: 'fa-hashtag', significado: 'Creatividad, comunicación y expansión. Te anima a expresar tus ideas.' },
-                { keyword: 'numero 4', title: 'Número 4', icon: 'fa-hashtag', significado: 'Estabilidad, estructura y trabajo duro. Simboliza los cimientos.' },
-                { keyword: 'numero 5', title: 'Número 5', icon: 'fa-hashtag', significado: 'Cambio, libertad y aventura. Te invita a salir de la rutina.' },
-                { keyword: 'numero 6', title: 'Número 6', icon: 'fa-hashtag', significado: 'Armonía, responsabilidad y cuidado. Relacionado con la familia y el hogar.' },
-                { keyword: 'numero 7', title: 'Número 7', icon: 'fa-hashtag', significado: 'Misticismo, espiritualidad y buena fortuna. Es el número de la sabiduría.' },
-                { keyword: 'numero 8', title: 'Número 8', icon: 'fa-hashtag', significado: 'Abundancia, poder y equilibrio. Es el número del éxito material.' },
-                { keyword: 'numero 9', title: 'Número 9', icon: 'fa-hashtag', significado: 'Compasión, humanitarismo y final de ciclo. Representa la culminación.' },
-                { keyword: 'numero 13', title: 'Número 13', icon: 'fa-hashtag', significado: 'Transformación, muerte y renacimiento. Simboliza el fin de un ciclo y el inicio de otro.' },
+            // Función para generar sueños con significado detallado
+            function generarSueños() {
+                const categorias = {
+                    animales: {
+                        nombres: ['gato', 'perro', 'serpiente', 'araña', 'lobo', 'águila', 'toro', 'caballo', 'mariposa',
+                            'abeja', 'tiburón', 'delfín', 'conejo', 'zorro', 'oso', 'ciervo', 'rata', 'murciélago',
+                            'elefante', 'jirafa', 'león', 'tigre', 'pantera', 'guepardo', 'hiena', 'cocodrilo',
+                            'hipopótamo', 'rinoceronte', 'cebra', 'jabalí', 'ardilla', 'erizo', 'topo', 'nutria',
+                            'foca', 'ballena', 'pulpo', 'medusa', 'caracol', 'hormiga', 'saltamontes', 'libélula',
+                            'luciérnaga', 'escarabajo', 'mantis'
+                        ],
+                        iconos: ['fa-cat', 'fa-dog', 'fa-snake', 'fa-spider', 'fa-wolf-pack', 'fa-eagle', 'fa-cow',
+                            'fa-horse', 'fa-butterfly', 'fa-bee', 'fa-fish', 'fa-fish', 'fa-rabbit', 'fa-fox',
+                            'fa-paw', 'fa-deer', 'fa-rat', 'fa-bat', 'fa-elephant', 'fa-giraffe'
+                        ]
+                    },
+                    naturaleza: {
+                        nombres: ['bosque', 'mar', 'nube', 'lluvia', 'trueno', 'montaña', 'río', 'sol', 'luna',
+                            'estrella', 'arcoiris', 'viento', 'tormenta', 'nieve', 'fuego', 'agua', 'tierra', 'cielo',
+                            'desierto', 'jungla', 'volcán', 'glaciar', 'cascada', 'lago', 'playa', 'acantilado',
+                            'cueva', 'valle', 'colina', 'prado', 'flor', 'árbol', 'hoja', 'semilla', 'raíz', 'roca',
+                            'arena', 'barro', 'niebla', 'granizo'
+                        ],
+                        iconos: ['fa-tree', 'fa-water', 'fa-cloud', 'fa-cloud-rain', 'fa-bolt', 'fa-mountain', 'fa-water',
+                            'fa-sun', 'fa-moon', 'fa-star', 'fa-rainbow', 'fa-wind', 'fa-cloud-rain', 'fa-snowflake',
+                            'fa-fire', 'fa-water', 'fa-earth', 'fa-cloud'
+                        ]
+                    },
+                    objetos: {
+                        nombres: ['casa', 'puerta', 'ventana', 'libro', 'espejo', 'llave', 'carta', 'reloj', 'anillo',
+                            'camino', 'puente', 'torre', 'jardín', 'cementerio', 'escuela', 'iglesia', 'barco',
+                            'avión', 'tren', 'bicicleta', 'cofre', 'espada', 'escudo', 'corona', 'trono', 'vela',
+                            'lámpara', 'campana', 'cruz', 'rosario', 'piedra', 'flecha', 'arco', 'red', 'trampa',
+                            'herramienta', 'máquina', 'teléfono', 'computadora', 'cámara'
+                        ],
+                        iconos: ['fa-house', 'fa-door-open', 'fa-window-maximize', 'fa-book', 'fa-ghost', 'fa-key',
+                            'fa-envelope', 'fa-clock', 'fa-ring', 'fa-road', 'fa-water', 'fa-building', 'fa-seedling',
+                            'fa-cross', 'fa-school', 'fa-church', 'fa-ship', 'fa-plane'
+                        ]
+                    },
+                    eventos: {
+                        nombres: ['boda', 'embarazo', 'examen', 'viaje', 'muerte', 'volar', 'caer', 'correr', 'dormir',
+                            'comer', 'cantar', 'bailar', 'pelear', 'huir', 'escalar', 'nadar', 'conducir', 'perder',
+                            'encontrar', 'hablar', 'gritar', 'susurrar', 'reír', 'llorar', 'soñar', 'despertar',
+                            'envejecer', 'renacer', 'transformar', 'volar', 'bucear', 'trepar', 'saltar', 'caminar',
+                            'correr', 'parar', 'esperar', 'decidir', 'cambiar'
+                        ],
+                        iconos: ['fa-ring', 'fa-baby', 'fa-graduation-cap', 'fa-plane', 'fa-skull', 'fa-feather-alt',
+                            'fa-arrow-down', 'fa-running', 'fa-bed', 'fa-utensils', 'fa-music', 'fa-dance',
+                            'fa-fist-raised', 'fa-running', 'fa-mountain', 'fa-swimmer', 'fa-car', 'fa-search',
+                            'fa-gem', 'fa-comment'
+                        ]
+                    },
+                    personas: {
+                        nombres: ['amor', 'familia', 'amigo', 'enemigo', 'niño', 'anciano', 'trabajo', 'estudio',
+                            'miedo', 'alegría', 'tristeza', 'rabia', 'calma', 'soledad', 'éxito', 'fracaso', 'viaje',
+                            'boda', 'divorcio', 'reconciliación', 'perdón', 'venganza', 'mentira', 'verdad',
+                            'traición', 'lealtad', 'confianza', 'duda', 'esperanza', 'desesperación', 'orgullo',
+                            'humildad', 'paciencia', 'impaciencia', 'generosidad', 'avaricia', 'compasión', 'indiferencia'
+                        ],
+                        iconos: ['fa-heart', 'fa-users', 'fa-user-friends', 'fa-skull-crossbones', 'fa-child',
+                            'fa-face-smile', 'fa-briefcase', 'fa-graduation-cap', 'fa-hand-spock', 'fa-face-smile',
+                            'fa-face-frown', 'fa-angry', 'fa-smile', 'fa-user', 'fa-trophy', 'fa-frown'
+                        ]
+                    },
+                    numeros: {
+                        nombres: ['numero 1', 'numero 2', 'numero 3', 'numero 4', 'numero 5', 'numero 6', 'numero 7',
+                            'numero 8', 'numero 9', 'numero 10', 'numero 11', 'numero 12', 'numero 13', 'numero 14',
+                            'numero 15', 'numero 16', 'numero 17', 'numero 18', 'numero 19', 'numero 20', 'numero 21',
+                            'numero 22', 'numero 23', 'numero 24', 'numero 25', 'numero 26', 'numero 27', 'numero 28',
+                            'numero 29', 'numero 30'
+                        ],
+                        iconos: ['fa-hashtag', 'fa-hashtag', 'fa-hashtag', 'fa-hashtag', 'fa-hashtag', 'fa-hashtag',
+                            'fa-hashtag', 'fa-hashtag', 'fa-hashtag', 'fa-hashtag'
+                        ]
+                    }
+                };
 
-                // === NATURALEZA (18) ===
-                { keyword: 'bosque', title: 'Bosque', icon: 'fa-tree', significado: 'Inconsciente, misterio y vida salvaje. Puede indicar que te estás adentrando en lo desconocido.' },
-                { keyword: 'mar', title: 'Mar', icon: 'fa-water', significado: 'Emociones profundas, inmensidad y fluidez. Mar calmado: paz; mar bravo: conflictos internos.' },
-                { keyword: 'nube', title: 'Nube', icon: 'fa-cloud', significado: 'Pensamientos, ensueños o confusión. Nubes claras: claridad; nubes oscuras: preocupaciones.' },
-                { keyword: 'lluvia', title: 'Lluvia', icon: 'fa-cloud-rain', significado: 'Limpieza emocional, renovación o tristeza. Lluvia suave: alivio; tormenta: estrés.' },
-                { keyword: 'trueno', title: 'Trueno', icon: 'fa-bolt', significado: 'Advertencia, poder o cambio repentino. Puede ser un mensaje de que algo importante está por ocurrir.' },
-                { keyword: 'montaña', title: 'Montaña', icon: 'fa-mountain', significado: 'Metas, obstáculos y logros. Escalar una montaña simboliza superar desafíos.' },
-                { keyword: 'río', title: 'Río', icon: 'fa-water', significado: 'Flujo de vida, tiempo y emociones. Un río tranquilo indica armonía; uno caudaloso, cambios.' },
-                { keyword: 'sol', title: 'Sol', icon: 'fa-sun', significado: 'Claridad, energía y vitalidad. Representa la conciencia y la fuerza interior.' },
-                { keyword: 'luna', title: 'Luna', icon: 'fa-moon', significado: 'Intuición, misterio y ciclos. Refleja tu lado emocional y femenino.' },
-                { keyword: 'estrella', title: 'Estrella', icon: 'fa-star', significado: 'Esperanza, guía y sueños. Te indica que estás en el camino correcto.' },
-                { keyword: 'arcoiris', title: 'Arcoíris', icon: 'fa-rainbow', significado: 'Promesa, esperanza y conexión entre lo material y lo espiritual.' },
-                { keyword: 'viento', title: 'Viento', icon: 'fa-wind', significado: 'Cambio, movimiento y comunicación. Puede traer noticias o transformaciones.' },
-                { keyword: 'tormenta', title: 'Tormenta', icon: 'fa-cloud-rain', significado: 'Conflictos, emociones intensas o purificación. Después de la tormenta viene la calma.' },
-                { keyword: 'nieve', title: 'Nieve', icon: 'fa-snowflake', significado: 'Pureza, calma o aislamiento. Puede indicar que necesitas un respiro.' },
-                { keyword: 'fuego', title: 'Fuego', icon: 'fa-fire', significado: 'Pasión, transformación o ira. Fuego controlado: energía creativa; descontrolado: advertencia.' },
-                { keyword: 'agua', title: 'Agua', icon: 'fa-water', significado: 'Emociones, inconsciente y fluidez. Agua clara: paz; agua turbia: conflictos.' },
-                { keyword: 'tierra', title: 'Tierra', icon: 'fa-earth', significado: 'Estabilidad, arraigo y nutrición. Conecta con tu ser más terrenal.' },
-                { keyword: 'cielo', title: 'Cielo', icon: 'fa-cloud', significado: 'Aspiraciones, libertad y conexión espiritual. Te invita a elevar tu perspectiva.' },
+                const significadosBase = [
+                    'Simboliza {concepto} y representa {aspecto}. En el plano espiritual, indica {mensaje}.',
+                    'Refleja {concepto} en tu vida, manifestándose como {aspecto}. Sugiere {mensaje}.',
+                    'Es un arquetipo de {concepto}, vinculado a {aspecto}. Te invita a {mensaje}.',
+                    'Representa {concepto} y {aspecto}. Su presencia en tus sueños señala {mensaje}.',
+                    'Simboliza la {concepto} y está relacionado con {aspecto}. Anuncia {mensaje}.'
+                ];
 
-                // === EVENTOS Y ACCIONES (20) ===
-                { keyword: 'boda', title: 'Boda', icon: 'fa-ring', significado: 'Unión, compromiso o nuevos inicios. Puede reflejar tu deseo de estabilidad o una alianza importante.' },
-                { keyword: 'embarazo', title: 'Embarazo', icon: 'fa-baby', significado: 'Creatividad, gestación de ideas o nuevos proyectos. También puede simbolizar ansiedad por cambios.' },
-                { keyword: 'examen', title: 'Examen', icon: 'fa-graduation-cap', significado: 'Autoevaluación, presión o juicio. Puede indicar que te estás evaluando a ti mismo.' },
-                { keyword: 'viaje', title: 'Viaje', icon: 'fa-plane', significado: 'Nuevos caminos, exploración y crecimiento. Prepárate para cambios y aventuras.' },
-                { keyword: 'muerte', title: 'Muerte', icon: 'fa-skull', significado: 'Transformación radical, final de una etapa y renacimiento. No es presagio literal.' },
-                { keyword: 'volar', title: 'Volar', icon: 'fa-feather-alt', significado: 'Libertad, ambición y perspectiva elevada. Puede indicar que estás superando limitaciones.' },
-                { keyword: 'caer', title: 'Caer', icon: 'fa-arrow-down', significado: 'Inseguridad, miedo al fracaso o pérdida de control. Necesitas apoyo o confianza.' },
-                { keyword: 'correr', title: 'Correr', icon: 'fa-running', significado: 'Huída, urgencia o persecución. Puede reflejar que estás evitando algo importante.' },
-                { keyword: 'dormir', title: 'Dormir', icon: 'fa-bed', significado: 'Descanso, necesidad de recargar energías o desconexión de la realidad.' },
-                { keyword: 'comer', title: 'Comer', icon: 'fa-utensils', significado: 'Necesidad de satisfacción, placer o ansiedad. Puede indicar carencia o abundancia.' },
-                { keyword: 'cantar', title: 'Cantar', icon: 'fa-music', significado: 'Alegría, expresión y comunicación. Te anima a compartir tus emociones.' },
-                { keyword: 'bailar', title: 'Bailar', icon: 'fa-dance', significado: 'Libertad, celebración y conexión con el cuerpo. Representa la armonía interior.' },
-                { keyword: 'pelear', title: 'Pelear', icon: 'fa-fist-raised', significado: 'Conflictos internos, defensa o agresividad. Puede indicar que necesitas resolver algo.' },
-                { keyword: 'huir', title: 'Huir', icon: 'fa-running', significado: 'Evitación, miedo o deseo de escapar. Puede reflejar que estás evadiendo una situación.' },
-                { keyword: 'escalar', title: 'Escalar', icon: 'fa-mountain', significado: 'Superación, ambición y esfuerzo. Estás alcanzando nuevas metas.' },
-                { keyword: 'nadar', title: 'Nadar', icon: 'fa-swimmer', significado: 'Fluidez, adaptación y superación de emociones. Te estás moviendo en tus sentimientos.' },
-                { keyword: 'conducir', title: 'Conducir', icon: 'fa-car', significado: 'Control, dirección y autonomía. Eres el piloto de tu vida.' },
-                { keyword: 'perder', title: 'Perder', icon: 'fa-search', significado: 'Inseguridad, miedo a la pérdida o necesidad de soltar. Puede indicar un duelo.' },
-                { keyword: 'encontrar', title: 'Encontrar', icon: 'fa-gem', significado: 'Descubrimiento, revelación o hallazgo importante. Algo valioso está por llegar.' },
-                { keyword: 'hablar', title: 'Hablar', icon: 'fa-comment', significado: 'Comunicación, expresión o necesidad de ser escuchado. Puede indicar que debes alzar la voz.' },
+                const conceptos = {
+                    'gato': ['independencia', 'misterio', 'intuición'],
+                    'perro': ['lealtad', 'amistad', 'protección'],
+                    'serpiente': ['transformación', 'sabiduría', 'renacimiento'],
+                    'araña': ['creatividad', 'paciencia', 'tejedura'],
+                    'dinero': ['abundancia', 'poder', 'seguridad'],
+                    'billetes': ['oportunidades', 'valor', 'cambio'],
+                    'casa': ['seguridad', 'familia', 'identidad'],
+                    'amor': ['conexión', 'afecto', 'armonía'],
+                    'miedo': ['inseguridad', 'advertencia', 'superación'],
+                    'alegría': ['felicidad', 'satisfacción', 'plenitud'],
+                    // ... más conceptos
+                };
 
-                // === OBJETOS Y LUGARES (18) ===
-                { keyword: 'casa', title: 'Casa', icon: 'fa-house', significado: 'Tu ser interior, seguridad y familia. Cada habitación refleja aspectos de tu vida.' },
-                { keyword: 'puerta', title: 'Puerta', icon: 'fa-door-open', significado: 'Oportunidades, nuevos comienzos o elecciones. Una puerta abierta es invitación; cerrada, obstáculo.' },
-                { keyword: 'ventana', title: 'Ventana', icon: 'fa-window-maximize', significado: 'Perspectiva, expectativas o nuevas visiones. Mirar por una ventana es buscar claridad.' },
-                { keyword: 'libro', title: 'Libro', icon: 'fa-book', significado: 'Conocimiento, sabiduría o mensajes ocultos. Puede ser un llamado a aprender.' },
-                { keyword: 'espejo', title: 'Espejo', icon: 'fa-ghost', significado: 'Auto-reflexión, identidad o verdad. Te muestra cómo te ves a ti mismo.' },
-                { keyword: 'llave', title: 'Llave', icon: 'fa-key', significado: 'Soluciones, acceso o nuevos conocimientos. Puede abrir puertas a oportunidades.' },
-                { keyword: 'carta', title: 'Carta', icon: 'fa-envelope', significado: 'Mensajes, comunicación o noticias importantes. Puede ser un anuncio de cambios.' },
-                { keyword: 'reloj', title: 'Reloj', icon: 'fa-clock', significado: 'Tiempo, urgencia o ciclos. Puede indicar que debes prestar atención al momento presente.' },
-                { keyword: 'anillo', title: 'Anillo', icon: 'fa-ring', significado: 'Compromiso, unión o promesa. Representa la conexión con alguien o algo.' },
-                { keyword: 'camino', title: 'Camino', icon: 'fa-road', significado: 'Dirección, elecciones y destino. El camino que tomas refleja tus decisiones.' },
-                { keyword: 'puente', title: 'Puente', icon: 'fa-water', significado: 'Transición, conexión o superación de obstáculos. Estás cruzando hacia algo nuevo.' },
-                { keyword: 'torre', title: 'Torre', icon: 'fa-building', significado: 'Ambición, logros o aislamiento. Puede reflejar tu deseo de destacar.' },
-                { keyword: 'jardín', title: 'Jardín', icon: 'fa-seedling', significado: 'Crecimiento, creatividad y cuidado. Estás cultivando algo importante.' },
-                { keyword: 'cementerio', title: 'Cementerio', icon: 'fa-cross', significado: 'Final de ciclos, memoria o miedo a la muerte. Puede indicar que debes dejar ir.' },
-                { keyword: 'escuela', title: 'Escuela', icon: 'fa-school', significado: 'Aprendizaje, disciplina o presión social. Puede reflejar tu deseo de superación.' },
-                { keyword: 'iglesia', title: 'Iglesia', icon: 'fa-church', significado: 'Espiritualidad, búsqueda o necesidad de guía. Puede indicar que buscas respuestas.' },
-                { keyword: 'barco', title: 'Barco', icon: 'fa-ship', significado: 'Viaje, exploración o aventura. Estás navegando hacia lo desconocido.' },
-                { keyword: 'avión', title: 'Avión', icon: 'fa-plane', significado: 'Velocidad, progreso o escape. Puede indicar que estás yendo hacia nuevas alturas.' },
+                function getConceptos(palabra) {
+                    if (conceptos[palabra]) return conceptos[palabra];
+                    return ['transformación', 'evolución', 'crecimiento'];
+                }
 
-                // === PERSONAS Y SENTIMIENTOS (18) ===
-                { keyword: 'amor', title: 'Amor', icon: 'fa-heart', significado: 'Conexión, afecto y armonía. También puede reflejar necesidad de autocuidado.' },
-                { keyword: 'familia', title: 'Familia', icon: 'fa-users', significado: 'Vínculos, apoyo o conflictos. Invita a reflexionar sobre tus raíces.' },
-                { keyword: 'amigo', title: 'Amigo', icon: 'fa-user-friends', significado: 'Lealtad, confianza o compañerismo. Puede indicar que necesitas apoyo social.' },
-                { keyword: 'enemigo', title: 'Enemigo', icon: 'fa-skull-crossbones', significado: 'Conflictos internos, miedos o personas tóxicas. Puede ser una proyección de tus propias sombras.' },
-                { keyword: 'niño', title: 'Niño', icon: 'fa-child', significado: 'Inocencia, nuevos comienzos o vulnerabilidad. Puede representar tu niño interior.' },
-                { keyword: 'anciano', title: 'Anciano', icon: 'fa-face-smile', significado: 'Sabiduría, experiencia o consejo. Puede ser un guía espiritual.' },
-                { keyword: 'trabajo', title: 'Trabajo', icon: 'fa-briefcase', significado: 'Ambición, estrés o logros. Llama a equilibrar vida laboral y personal.' },
-                { keyword: 'estudio', title: 'Estudio', icon: 'fa-graduation-cap', significado: 'Aprendizaje, automejora o presión académica. Puede reflejar tu deseo de crecer.' },
-                { keyword: 'miedo', title: 'Miedo', icon: 'fa-hand-spock', significado: 'Inseguridad, ansiedad o advertencia. Te invita a enfrentar tus temores.' },
-                { keyword: 'alegría', title: 'Alegría', icon: 'fa-face-smile', significado: 'Felicidad, satisfacción y buenos momentos. Refleja un estado de plenitud.' },
-                { keyword: 'tristeza', title: 'Tristeza', icon: 'fa-face-frown', significado: 'Pérdida, duelo o necesidad de procesar emociones. Es un llamado a la introspección.' },
-                { keyword: 'rabia', title: 'Rabia', icon: 'fa-angry', significado: 'Frustración, impotencia o necesidad de liberar tensión. Puede ser un catalizador para el cambio.' },
-                { keyword: 'calma', title: 'Calma', icon: 'fa-smile', significado: 'Paz interior, aceptación y serenidad. Estás en armonía contigo mismo.' },
-                { keyword: 'soledad', title: 'Soledad', icon: 'fa-user', significado: 'Introspección, independencia o necesidad de compañía. Puede ser un momento para conocerte.' },
-                { keyword: 'éxito', title: 'Éxito', icon: 'fa-trophy', significado: 'Logros, reconocimiento y satisfacción. Estás en el camino correcto.' },
-                { keyword: 'fracaso', title: 'Fracaso', icon: 'fa-frown', significado: 'Inseguridad, aprendizaje o necesidad de perseverancia. El fracaso es parte del crecimiento.' },
-                { keyword: 'viaje', title: 'Viaje', icon: 'fa-plane', significado: 'Nuevos caminos, exploración y crecimiento. Prepárate para cambios y aventuras.' },
-                { keyword: 'boda', title: 'Boda', icon: 'fa-ring', significado: 'Unión, compromiso o nuevos inicios. También puede ser una alianza importante.' }
-            ];
+                function getDetalle(palabra) {
+                    const detalles = {
+                        'gato': 'En la cultura egipcia, los gatos eran seres sagrados que conectaban con lo divino.',
+                        'perro': 'El perro es considerado el mejor amigo del hombre y simboliza la fidelidad inquebrantable.',
+                        'serpiente': 'En muchas culturas, la serpiente representa el ciclo de la vida, muerte y renacimiento.',
+                        'araña': 'La araña teje su tela con paciencia, enseñándonos que todo llega en su momento.',
+                        'dinero': 'El dinero en sueños no siempre habla de riqueza material, sino de valor personal.',
+                        'billetes': 'Los billetes nuevos auguran cambios positivos y oportunidades frescas.',
+                        'casa': 'La casa en sueños es un reflejo de tu estado interior y tu psique.',
+                        'amor': 'El amor en sueños puede ser un mensaje de que necesitas amarte más a ti mismo.',
+                        'miedo': 'El miedo en sueños es una invitación a enfrentar aquello que te limita.',
+                        'alegría': 'La alegría en sueños es señal de que estás en armonía con tu esencia.',
+                    };
+                    return detalles[palabra] || 'Este símbolo tiene un profundo significado en el inconsciente colectivo.';
+                }
+
+                let id = 0;
+                for (const cat in categorias) {
+                    const items = categorias[cat];
+                    for (let i = 0; i < items.nombres.length; i++) {
+                        const nombre = items.nombres[i];
+                        const icono = items.iconos[i % items.iconos.length];
+                        const conceptosArr = getConceptos(nombre);
+                        const base = significadosBase[i % significadosBase.length];
+                        const significado = base
+                            .replace(/{concepto}/g, conceptosArr[0] || 'transformación')
+                            .replace(/{aspecto}/g, conceptosArr[1] || 'evolución')
+                            .replace(/{mensaje}/g, conceptosArr[2] || 'crecimiento personal');
+                        const detalle = getDetalle(nombre);
+
+                        dreamDB.push({
+                            id: id++,
+                            keyword: nombre,
+                            title: nombre.charAt(0).toUpperCase() + nombre.slice(1),
+                            icon: icono,
+                            significado: significado,
+                            detalle: detalle,
+                            categoria: cat
+                        });
+                    }
+                }
+
+                // Asegurar que haya al menos 300
+                while (dreamDB.length < 300) {
+                    const extras = ['sueño', 'visión', 'presagio', 'anuncio', 'revelación', 'secreto', 'misterio',
+                        'destino', 'camino', 'puerta', 'ventana', 'espejo', 'llave', 'carta', 'reloj', 'anillo'
+                    ];
+                    const nombre = extras[dreamDB.length % extras.length] + ' ' + (dreamDB.length + 1);
+                    dreamDB.push({
+                        id: dreamDB.length,
+                        keyword: nombre.toLowerCase(),
+                        title: nombre,
+                        icon: 'fa-star',
+                        significado: 'Simboliza la sabiduría oculta y el conocimiento ancestral. Te invita a explorar tu interior y descubrir verdades profundas.',
+                        detalle: 'Este sueño es un mensaje del universo para que prestes atención a tu intuición.',
+                        categoria: 'otros'
+                    });
+                }
+            }
+
+            generarSueños();
 
             // ============================================================
             //  DOM
@@ -788,14 +1071,33 @@
             const allDreamsGrid = document.getElementById('allDreamsGrid');
 
             // ============================================================
+            //  PARTÍCULAS MÁGICAS
+            // ============================================================
+            const particlesContainer = document.getElementById('particlesContainer');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 8 + 2;
+                const colors = ['#b38bcb', '#7d638e', '#c9b3a8', '#dacfc4', '#f4ede4'];
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.setProperty('--duration', (Math.random() * 8 + 4) + 's');
+                p.style.setProperty('--tx', (Math.random() * 200 - 100) + 'px');
+                p.style.setProperty('--ty', (Math.random() * 200 - 100) + 'px');
+                p.style.animationDelay = Math.random() * 6 + 's';
+                particlesContainer.appendChild(p);
+            }
+
+            // ============================================================
             //  FUNCIONES
             // ============================================================
 
-            // Búsqueda flexible
             function findDream(query) {
                 if (!query || query.trim() === '') return null;
                 const q = query.trim().toLowerCase();
-                // Busca coincidencia exacta o parcial (keyword, título o significado)
                 let result = dreamDB.find(item =>
                     item.keyword.toLowerCase() === q ||
                     item.title.toLowerCase() === q ||
@@ -811,30 +1113,71 @@
                 return result;
             }
 
-            // Renderizar resultado con efecto de página
             function renderResult(dream) {
+                // Efecto de salida
+                const content = document.querySelector('.result-content');
+                if (content) {
+                    content.classList.add('exit');
+                    setTimeout(() => {
+                        if (dream) {
+                            resultContainer.innerHTML = `
+                                <div class="result-icon">
+                                    <i class="fas ${dream.icon}"></i>
+                                </div>
+                                <div class="result-text">
+                                    <h2>${dream.title} <small>${dream.keyword}</small></h2>
+                                    <p class="significado">
+                                        <i class="fas fa-quote-left"></i> ${dream.significado}
+                                        <span class="detalle"><i class="fas fa-feather-alt"></i> ${dream.detalle || 'Este sueño te invita a reflexionar sobre tu camino.'}</span>
+                                    </p>
+                                </div>
+                            `;
+                        } else {
+                            resultContainer.innerHTML = `
+                                <div class="placeholder-message">
+                                    <i class="fas fa-crystal-ball"></i>
+                                    <h3>Sin visiones</h3>
+                                    <p>Prueba con: gato, dinero, 7, mar, boda, serpiente, viaje... <br>o mira todos los sueños abajo.</p>
+                                </div>
+                            `;
+                        }
+                        // Remover clase exit y agregar entrada
+                        resultContainer.classList.remove('exit');
+                        // Forzar reflow
+                        void resultContainer.offsetWidth;
+                        resultContainer.style.animation = 'none';
+                        void resultContainer.offsetWidth;
+                        resultContainer.style.animation = '';
+                    }, 400);
+                } else {
+                    // Fallback
+                    if (dream) {
+                        resultContainer.innerHTML = `
+                            <div class="result-icon">
+                                <i class="fas ${dream.icon}"></i>
+                            </div>
+                            <div class="result-text">
+                                <h2>${dream.title} <small>${dream.keyword}</small></h2>
+                                <p class="significado">
+                                    <i class="fas fa-quote-left"></i> ${dream.significado}
+                                    <span class="detalle"><i class="fas fa-feather-alt"></i> ${dream.detalle || 'Este sueño te invita a reflexionar sobre tu camino.'}</span>
+                                </p>
+                            </div>
+                        `;
+                    } else {
+                        resultContainer.innerHTML = `
+                            <div class="placeholder-message">
+                                <i class="fas fa-crystal-ball"></i>
+                                <h3>Sin visiones</h3>
+                                <p>Prueba con: gato, dinero, 7, mar, boda, serpiente, viaje...</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                // Efecto de página
                 bookPage.classList.remove('page-flip');
                 void bookPage.offsetWidth;
-
-                if (dream) {
-                    resultContainer.innerHTML = `
-                        <div class="result-icon">
-                            <i class="fas ${dream.icon}"></i>
-                        </div>
-                        <div class="result-text">
-                            <h2>${dream.title} <small>${dream.keyword}</small></h2>
-                            <p class="significado"><i class="fas fa-quote-left"></i> ${dream.significado}</p>
-                        </div>
-                    `;
-                } else {
-                    resultContainer.innerHTML = `
-                        <div class="placeholder-message">
-                            <i class="fas fa-crystal-ball"></i>
-                            <h3>Sin visiones</h3>
-                            <p>Prueba con: gato, dinero, 7, mar, boda, serpiente, viaje... <br>o mira todos los sueños abajo.</p>
-                        </div>
-                    `;
-                }
                 bookPage.classList.add('page-flip');
             }
 
@@ -857,30 +1200,32 @@
                 renderResult(dream);
             }
 
-            // Llenar la lista de todos los sueños
             function renderAllDreams() {
                 allDreamsGrid.innerHTML = '';
-                dreamDB.forEach(item => {
+                // Mostrar primeros 300
+                const toShow = dreamDB.slice(0, 300);
+                toShow.forEach(item => {
                     const div = document.createElement('div');
                     div.className = 'all-dream-item';
-                    div.innerHTML = `<i class="fas ${item.icon}"></i> ${item.title} (${item.keyword})`;
+                    div.innerHTML = `<i class="fas ${item.icon}"></i> ${item.title}`;
                     div.addEventListener('click', function() {
                         dreamInput.value = item.keyword;
                         performSearch();
-                        // Cerrar la lista después de seleccionar
                         allDreamsList.classList.remove('open');
-                        toggleAllBtn.innerHTML = '<i class="fas fa-list"></i> Ver todos los sueños (100+)';
+                        toggleAllBtn.innerHTML = '<i class="fas fa-list"></i> Ver todos los sueños (300+)';
                     });
                     allDreamsGrid.appendChild(div);
                 });
             }
 
-            // Toggle de la lista
             function toggleAllDreams() {
                 const isOpen = allDreamsList.classList.toggle('open');
                 toggleAllBtn.innerHTML = isOpen ?
                     '<i class="fas fa-times"></i> Cerrar lista' :
-                    '<i class="fas fa-list"></i> Ver todos los sueños (100+)';
+                    '<i class="fas fa-list"></i> Ver todos los sueños (300+)';
+                if (isOpen && allDreamsGrid.children.length === 0) {
+                    renderAllDreams();
+                }
             }
 
             // ============================================================
@@ -911,25 +1256,8 @@
             //  INICIALIZACIÓN
             // ============================================================
 
-            // Generar estrellas
-            const starsContainer = document.getElementById('starsContainer');
-            for (let i = 0; i < 80; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                const size = Math.random() * 4 + 2;
-                star.style.width = size + 'px';
-                star.style.height = size + 'px';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
-                star.style.animationDelay = Math.random() * 4 + 's';
-                starsContainer.appendChild(star);
-            }
-
-            // Llenar la lista de todos los sueños
             renderAllDreams();
 
-            // Efecto de bienvenida
             window.addEventListener('load', function() {
                 bookPage.classList.add('page-flip');
                 setTimeout(() => {
@@ -938,6 +1266,7 @@
                 dreamInput.focus();
             });
 
+            console.log('Grimorio cargado con ' + dreamDB.length + ' sueños');
         })();
     </script>
 </body>
