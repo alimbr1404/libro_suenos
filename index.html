@@ -1,1 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>📖 Libro de los Sueños</title>
+  <!-- Font Awesome (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
 
+    body {
+      min-height: 100vh;
+      background: #2a1f2f;  /* color base de la paleta */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* Contenedor principal: simula un libro abierto */
+    .book-container {
+      max-width: 1100px;
+      width: 100%;
+      background: #f8f2e7;  /* tono papel cálido */
+      background-image: radial-gradient(circle at 10% 20%, rgba(255, 245, 235, 0.6) 0%, #f0e6d8 100%);
+      border-radius: 2rem 2rem 2rem 2rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 2px #7d638e, 0 0 0 6px #694d83;
+      padding: 2rem 2.5rem 3rem;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    /* decoración de "páginas" */
+    .book-container::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      border-radius: 1.5rem;
+      background: transparent;
+      border: 1px dashed #7d638e55;
+      pointer-events: none;
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #2a1f2f;
+      letter-spacing: 1px;
+      border-bottom: 3px solid #694d83;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    h1 i {
+      color: #694d83;
+      font-size: 2.6rem;
+    }
+    h1 small {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #5a4b5e;
+      margin-left: auto;
+      background: #e5d9cc;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+
+    /* buscador */
+    .search-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2.2rem;
+      background: #ffffffc4;
+      backdrop-filter: blur(2px);
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid #7d638e;
+      box-shadow: 0 4px 12px rgba(42, 31, 47, 0.15);
+    }
+    .search-area i {
+      font-size: 1.4rem;
+      color: #694d83;
+      align-self: center;
+    }
+    .search-area input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.8rem 0.4rem;
+      font-size: 1.1rem;
+      outline: none;
+      color: #2a1f2f;
+      font-weight: 400;
+      min-width: 180px;
+    }
+    .search-area input::placeholder {
+      color: #7d638eaa;
+      font-style: italic;
+    }
+    .search-area button {
+      background: #694d83;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 8px #2a1f2f33;
+      border: 1px solid #7d638e;
+    }
+    .search-area button:hover {
+      background: #2a1f2f;
+      transform: scale(0.96);
+      box-shadow: 0 2px 4px #2a1f2f66;
+    }
+    .search-area button i {
+      color: white;
+      font-size: 1rem;
+    }
+
+    /* resultado / página del libro */
+    .book-page {
+      background: #fefcf8;
+      border-radius: 28px 28px 20px 20px;
+      padding: 1.8rem 2rem;
+      min-height: 320px;
+      box-shadow: inset 0 0 0 1px #dacfc4, 0 12px 24px -8px rgba(42, 31, 47, 0.3);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-left: 6px solid #694d83;
+      border-right: 6px solid #694d83;
+    }
+
+    /* efecto de cambio de página (animación) */
+    .page-flip {
+      animation: flipPage 0.5s ease forwards;
+    }
+    @keyframes flipPage {
+      0% {
+        transform: perspective(800px) rotateY(-8deg) scale(0.96);
+        opacity: 0.4;
+        box-shadow: 0 0 0 4px #7d638e88;
+      }
+      40% {
+        transform: perspective(800px) rotateY(4deg) scale(1.01);
+        opacity: 1;
+      }
+      100% {
+        transform: perspective(800px) rotateY(0deg) scale(1);
+        opacity: 1;
+        box-shadow: inset 0 0 0 1px #dacfc4, 0 12px 24px -8px rgba(42, 31, 47, 0.3);
+      }
+    }
+
+    /* contenido del resultado */
+    .result-content {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .result-icon {
+      font-size: 4.2rem;
+      background: #f0e6d8;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2a1f2f;
+      border: 3px solid #7d638e;
+      box-shadow: 0 6px 0 #694d83;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .result-text {
+      flex: 1;
+    }
+    .result-text h2 {
+      font-size: 2rem;
+      color: #2a1f2f;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .result-text h2 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #694d83;
+      background: #e5d9cc;
+      padding: 0.1rem 1.2rem;
+      border-radius: 30px;
+    }
+    .result-text p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #3d2e42;
+      background: #faf5ee;
+      padding: 1rem 1.4rem;
+      border-radius: 20px;
+      border-left: 6px solid #7d638e;
+      margin-top: 0.6rem;
+    }
+    .result-text .significado {
+      font-weight: 400;
+    }
+    .placeholder-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      color: #5a4b5e;
+      text-align: center;
+      width: 100%;
+    }
+    .placeholder-message i {
+      font-size: 4rem;
+      color: #7d638e;
+      margin-bottom: 0.8rem;
+      opacity: 0.7;
+    }
+    .placeholder-message h3 {
+      font-weight: 400;
+      font-size: 1.6rem;
+      color: #2a1f2f;
+    }
+    .placeholder-message p {
+      color: #694d83;
+      max-width: 300px;
+    }
+
+    /* Grid de sugerencias / sueños populares */
+    .dream-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.2rem;
+      margin: 1.8rem 0 0.6rem;
+    }
+    .dream-tag {
+      background: #e5d9cc;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      color: #2a1f2f;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #7d638e77;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dream-tag:hover {
+      background: #694d83;
+      color: white;
+      border-color: #2a1f2f;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 12px #2a1f2f33;
+    }
+    .dream-tag i {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 1.8rem;
+      text-align: right;
+      font-size: 0.8rem;
+      color: #7d638e;
+      border-top: 1px solid #dacfc4;
+      padding-top: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .footer-note span i {
+      margin: 0 4px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .book-container {
+        padding: 1rem 1.2rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+        gap: 0.4rem;
+      }
+      h1 small {
+        font-size: 0.7rem;
+        padding: 0.1rem 0.8rem;
+        margin-left: 0;
+      }
+      .search-area {
+        padding: 0.4rem 0.8rem;
+        border-radius: 40px;
+      }
+      .search-area input {
+        font-size: 1rem;
+        padding: 0.4rem 0.2rem;
+      }
+      .search-area button {
+        padding: 0.4rem 1.2rem;
+        font-size: 0.9rem;
+      }
+      .result-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .result-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 3.2rem;
+      }
+      .result-text h2 {
+        font-size: 1.6rem;
+        justify-content: center;
+      }
+      .result-text p {
+        font-size: 1rem;
+        padding: 0.8rem;
+      }
+      .book-page {
+        padding: 1.2rem;
+        min-height: 260px;
+      }
+    }
+    @media (max-width: 440px) {
+      .book-container {
+        padding: 0.8rem;
+      }
+      .search-area {
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        gap: 0.6rem;
+      }
+      .search-area input {
+        background: white;
+        border-radius: 40px;
+        padding: 0.8rem 1.2rem;
+        border: 1px solid #7d638e;
+      }
+      .search-area button {
+        justify-content: center;
+        width: 100%;
+      }
+      .dream-grid {
+        gap: 0.4rem;
+      }
+      .dream-tag {
+        font-size: 0.8rem;
+        padding: 0.2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="book-container">
+    <h1>
+      <i class="fas fa-book-open"></i> Libro de Sueños
+      <small><i class="fas fa-moon"></i>  interpretación</small>
+    </h1>
+
+    <!-- buscador -->
+    <div class="search-area">
+      <i class="fas fa-search"></i>
+      <input type="text" id="dreamInput" placeholder="Escribe un sueño... (ej. volar)" autofocus>
+      <button id="searchBtn"><i class="fas fa-arrow-right"></i> Buscar</button>
+    </div>
+
+    <!-- Página del libro (resultado) -->
+    <div class="book-page" id="bookPage">
+      <div id="resultContainer" class="result-content">
+        <!-- contenido dinámico -->
+        <div class="placeholder-message">
+          <i class="fas fa-cloud-moon"></i>
+          <h3>¿Qué soñaste?</h3>
+          <p>Busca cualquier sueño y verás su significado <br>✨ con un efecto de página.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- etiquetas rápidas (sueños populares) -->
+    <div class="dream-grid" id="dreamTags">
+      <span class="dream-tag" data-dream="volar"><i class="fas fa-feather"></i> Volar</span>
+      <span class="dream-tag" data-dream="caer"><i class="fas fa-arrow-down"></i> Caer</span>
+      <span class="dream-tag" data-dream="agua"><i class="fas fa-water"></i> Agua</span>
+      <span class="dream-tag" data-dream="fuego"><i class="fas fa-fire"></i> Fuego</span>
+      <span class="dream-tag" data-dream="muerte"><i class="fas fa-skull"></i> Muerte</span>
+      <span class="dream-tag" data-dream="casa"><i class="fas fa-house"></i> Casa</span>
+    </div>
+
+    <div class="footer-note">
+      <span><i class="fas fa-feather-alt"></i> 365 sueños · sabiduría ancestral</span>
+      <span><i class="fas fa-palette"></i> paleta #2a1f2f #694d83 #7d638e</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- BASE DE DATOS DE SUEÑOS (ampliada) ----------
+      const dreamDB = [
+        { 
+          keyword: 'volar', 
+          title: 'Volar', 
+          icon: 'fa-feather-alt', 
+          significado: 'Simboliza libertad, ambición y deseo de escapar de las ataduras. También refleja una perspectiva elevada sobre la vida.' 
+        },
+        { 
+          keyword: 'caer', 
+          title: 'Caer', 
+          icon: 'fa-arrow-down', 
+          significado: 'Representa inseguridad, miedo al fracaso o pérdida de control. Puede indicar que necesitas apoyo en algún aspecto.' 
+        },
+        { 
+          keyword: 'agua', 
+          title: 'Agua', 
+          icon: 'fa-water', 
+          significado: 'Simboliza las emociones, el inconsciente y la fluidez. Agua clara: paz; agua turbia: conflictos internos.' 
+        },
+        { 
+          keyword: 'fuego', 
+          title: 'Fuego', 
+          icon: 'fa-fire', 
+          significado: 'Pasión, transformación, ira o creatividad. Depende del contexto: fuego controlado es energía; descontrolado, advertencia.' 
+        },
+        { 
+          keyword: 'muerte', 
+          title: 'Muerte', 
+          icon: 'fa-skull', 
+          significado: 'Simboliza cambio, final de una etapa y renacimiento. No es literal, sino transformación profunda.' 
+        },
+        { 
+          keyword: 'casa', 
+          title: 'Casa', 
+          icon: 'fa-house', 
+          significado: 'Representa el yo interior, la seguridad y la familia. Cada habitación puede reflejar aspectos de tu vida.' 
+        },
+        { 
+          keyword: 'amor', 
+          title: 'Amor', 
+          icon: 'fa-heart', 
+          significado: 'Simboliza conexión, afecto y armonía. También puede reflejar necesidad de autocuidado o relaciones pendientes.' 
+        },
+        { 
+          keyword: 'trabajo', 
+          title: 'Trabajo', 
+          icon: 'fa-briefcase', 
+          significado: 'Refleja ambición, estrés o logros. Puede ser un llamado a equilibrar la vida laboral y personal.' 
+        },
+        { 
+          keyword: 'viaje', 
+          title: 'Viaje', 
+          icon: 'fa-plane', 
+          significado: 'Simboliza nuevos caminos, exploración y crecimiento espiritual. Prepárate para cambios.' 
+        },
+        { 
+          keyword: 'familia', 
+          title: 'Familia', 
+          icon: 'fa-users', 
+          significado: 'Representa vínculos, apoyo o conflictos familiares. Invita a reflexionar sobre tus raíces.' 
+        }
+      ];
+
+      // elementos DOM
+      const dreamInput = document.getElementById('dreamInput');
+      const searchBtn = document.getElementById('searchBtn');
+      const resultContainer = document.getElementById('resultContainer');
+      const bookPage = document.getElementById('bookPage');
+      const dreamTags = document.querySelectorAll('.dream-tag');
+
+      // función de búsqueda (case-insensitive)
+      function findDream(query) {
+        if (!query || query.trim() === '') return null;
+        const q = query.trim().toLowerCase();
+        // búsqueda exacta o que contenga la palabra
+        return dreamDB.find(item => 
+          item.keyword.toLowerCase() === q || 
+          item.title.toLowerCase().includes(q) ||
+          q.includes(item.keyword.toLowerCase())
+        );
+      }
+
+      // renderizar el resultado con efecto de cambio de página
+      function renderResult(dream) {
+        // remover clase de animación previa (para reiniciar)
+        bookPage.classList.remove('page-flip');
+        
+        // forzar reflow para reiniciar animación
+        void bookPage.offsetWidth;
+
+        if (dream) {
+          resultContainer.innerHTML = `
+            <div class="result-icon">
+              <i class="fas ${dream.icon}"></i>
+            </div>
+            <div class="result-text">
+              <h2>${dream.title} <small>${dream.keyword}</small></h2>
+              <p class="significado"><i class="fas fa-quote-left" style="color:#7d638e;margin-right:6px;"></i> ${dream.significado}</p>
+            </div>
+          `;
+        } else {
+          resultContainer.innerHTML = `
+            <div class="placeholder-message">
+              <i class="fas fa-cloud-moon"></i>
+              <h3>No encontrado</h3>
+              <p>Prueba con: volar, agua, amor, trabajo, viaje...</p>
+            </div>
+          `;
+        }
+
+        // añadir clase de animación (efecto de cambio de página)
+        bookPage.classList.add('page-flip');
+      }
+
+      // función de búsqueda y render
+      function performSearch() {
+        const query = dreamInput.value.trim();
+        if (query === '') {
+          // mostrar estado inicial (placeholder)
+          resultContainer.innerHTML = `
+            <div class="placeholder-message">
+              <i class="fas fa-cloud-moon"></i>
+              <h3>¿Qué soñaste?</h3>
+              <p>Busca cualquier sueño y verás su significado <br>✨ con un efecto de página.</p>
+            </div>
+          `;
+          bookPage.classList.remove('page-flip');
+          // si queremos un pequeño efecto igual podemos agregarlo
+          void bookPage.offsetWidth;
+          bookPage.classList.add('page-flip');
+          return;
+        }
+
+        const dream = findDream(query);
+        renderResult(dream);
+      }
+
+      // -------- EVENTOS --------
+      // Botón buscar
+      searchBtn.addEventListener('click', performSearch);
+
+      // Enter en input
+      dreamInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          performSearch();
+        }
+      });
+
+      // Clic en etiquetas rápidas (dream-tag)
+      dreamTags.forEach(tag => {
+        tag.addEventListener('click', function(e) {
+          const dreamKeyword = this.dataset.dream;
+          if (dreamKeyword) {
+            dreamInput.value = dreamKeyword;
+            performSearch();
+          }
+        });
+      });
+
+      // efecto adicional: al cargar, si hay un valor en input (ej. por defecto)
+      // pero lo dejamos vacío, mostramos placeholder.
+      // También al hacer clic en cualquier tag, se actualiza.
+
+      // al iniciar, mostramos un pequeño efecto de bienvenida
+      window.addEventListener('load', function() {
+        // pequeño efecto en la página al cargar
+        bookPage.classList.add('page-flip');
+        setTimeout(() => {
+          bookPage.classList.remove('page-flip');
+        }, 600);
+      });
+
+      // Para mejorar la experiencia: buscador con focus automático
+      dreamInput.focus();
+
+      // (opcional) búsqueda con "click" en cualquier parte del tag, ya implementado
+
+    })();
+  </script>
+</body>
+</html>
